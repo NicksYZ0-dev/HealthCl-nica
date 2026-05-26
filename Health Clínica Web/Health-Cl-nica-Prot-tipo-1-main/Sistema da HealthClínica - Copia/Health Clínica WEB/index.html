@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Clínica | Home</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="index.html" class="btn-nav active">Início</a>
+            <a href="agendamentos.html" class="btn-nav">Agendamentos</a>
+            <a href="sobre.html" class="btn-nav">Sobre nós</a>
+            <a href="servicos.html" class="btn-nav">Serviços</a>
+            <a href="medicos.html" class="btn-nav">Médicos</a>
+        </div>
+        <div class="nav-group">
+            <a href="login.html" class="btn-nav">Entrar</a>
+            <a href="cadastro.html" class="btn-nav">Cadastrar-se</a>
+        </div>
+    </nav>
+
+    <main class="main-content" style="aspect-ratio: '16/9';">
+        <section class="carousel-container">
+            <div class="carousel-slide">
+                <img src="assets/img/otorrionosos.png" class="carousel-img active">
+                <img src="assets/img/pediatra2.png" class="carousel-img">
+                <img src="assets/img/dentista.png" class="carousel-img">
+            </div>
+        
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Anterior">&#10094;</button>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Próximo">&#10095;</button>
+        
+            <div class="carousel-indicators">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <h1 class="main-title-centered">Olá, Como Podemos te ajudar?</h1>
+
+        <section class="actions-section">
+            <div class="glass-panel actions-card">
+                <div class="actions-grid">
+                    <div class="action-item">
+                        <img src="assets/img/agenda.png" alt="Agenda">
+                        <div class="action-text">
+                            <h3>Marque sua consulta</h3>
+                            <p>Selecione o melhor horário</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/user.png" alt="Médico">
+                        <div class="action-text">
+                            <h3>Encontre um Médico</h3>
+                            <p>Solicite um médico ideal pra você</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/locate.png" alt="Localização">
+                        <div class="action-text">
+                            <h3>Visite a clínica</h3>
+                            <p>cuide da sua saúde</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/banner.png" alt="Plano">
+                        <div class="action-text">
+                            <h3>Resgate um Plano</h3>
+                            <p>Um Plano da sua escolha</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="agendamentos.html" class="btn-main-action">Agendar já sua consulta</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

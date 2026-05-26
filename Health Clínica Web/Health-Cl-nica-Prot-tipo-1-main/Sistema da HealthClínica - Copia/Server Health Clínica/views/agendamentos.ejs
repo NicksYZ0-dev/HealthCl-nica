@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agende sua Consulta | Health Clínica</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: url('/assets/img/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 100px 20px 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Card translúcido escuro arredondado idêntico à imagem */
+        .dark-glass-card {
+            background: rgba(10, 23, 14, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 45px;
+            padding: 50px 45px;
+            width: 100%;
+            max-width: 850px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-sizing: border-box;
+        }
+
+        /* Configuração de duas colunas por linha */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 35px;
+            row-gap: 25px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            color: #e0e0e0;
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* Inputs escuros com bordas sutis e texto branco */
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Ajuste específico para o select herdar o visual perfeitamente */
+        .input-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #8eff9b;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .input-group textarea {
+            resize: none;
+            min-height: 110px;
+            font-family: inherit;
+        }
+
+        /* Estilização das tags option internas para navegadores baseados em Chromium */
+        .input-group select option {
+            background-color: #0a170e;
+            color: white;
+        }
+
+        /* Botão largo verde-alface super arredondado */
+        .btn-submit-booking {
+            width: 100%;
+            background-color: #8eff9b;
+            color: #0b1a0e;
+            padding: 18px;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 35px;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 20px rgba(142, 255, 155, 0.2);
+        }
+
+        .btn-submit-booking:hover {
+            background-color: #7be688;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .dark-glass-card {
+                padding: 35px 25px;
+                border-radius: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="/" class="btn-nav">Início</a>
+            <a href="agendamentos" class="btn-nav active">Agendamentos</a>
+            <a href="sobre" class="btn-nav">Sobre nós</a>
+            <a href="servicos" class="btn-nav">Serviços</a>
+        </div>
+
+        <% if (usuario) { %>
+            <div class="nav-group" style="display: flex; align-items: center; gap: 20px;">
+                <div class="notification-container"
+                    style="position: relative; cursor: pointer; display: flex; align-items: center;">
+                    <span id="bell-icon" style="font-size: 1.4rem; color: white; transition: 0.3s;">🔔</span>
+                    <span id="notification-badge"
+                        style="display: none; position: absolute; top: -5px; right: -8px; background-color: #ff4c4c; color: white; font-size: 0.75rem; font-weight: bold; border-radius: 50%; padding: 2px 6px; min-width: 10px; text-align: center; box-shadow: 0 2px 8px rgba(255, 76, 76, 0.4);">0</span>
+
+                    <div id="notification-dropdown"
+                        style="display: none; position: absolute; top: 35px; right: 0; width: 280px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); padding: 10px; z-index: 10000; max-height: 300px; overflow-y: auto;">
+                        <p
+                            style="margin: 0; padding: 8px; font-size: 0.9rem; font-weight: bold; color: #90ee90; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            Mensagens dos Médicos</p>
+                        <div id="notification-list" style="color: white; font-size: 0.85rem; text-align: left;">
+
+                            <p style="padding: 15px 10px; margin: 0; color: rgba(255,255,255,0.5); text-align: center;">
+                                <%= usuario.resposta %></p>
+                        </div>
+                    </div>
+                </div>
+        <% } %>
+
+        <div id="auth-section">
+            <% if (usuario) { %>
+                <span style="color: #90ee90; font-weight: bold;">Olá, <%= usuario.nome %></span>
+                <a href="/sair" class="btn-nav" style="background: rgb(255, 0, 0);">Sair</a>
+                <% } else { %>
+                    <a href="/login" class="btn-nav">Entrar</a>
+                    <a href="/cadastro" class="btn-nav">Cadastrar-se</a>
+                    <% } %>
+        </div>
+</div>
+</div>
+</nav>
+
+    <main class="main-container">
+        <h1 class="page-title">Agende sua Consulta</h1>
+
+        <div class="dark-glass-card">
+            <form id="form-agendamento">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" name="email" placeholder="seu@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <input type="text" id="cpf-input" name="cpf" placeholder="000.000.000-00" maxlength="14"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Telefone</label>
+                        <input type="tel" id="telefone-input" name="telefone" placeholder="(00) 00000-0000"
+                            maxlength="15" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Data da Consulta</label>
+                        <input type="date" id="data-consulta" name="data" required>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Horário da Consulta</label>
+                        <select id="horario-select" name="horaria_consulta" required>
+                            <option value="">Escolha uma data primeiro</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Descrição do Problema</label>
+                        <textarea name="descricao" placeholder="Descreva brevemente seus sintomas..."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-booking">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </main>
+
+    <div id="custom-popup"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div class="dark-glass-card" style="max-width: 420px; padding: 35px; border-radius: 25px; text-align: center;">
+            <h2 id="popup-title" style="margin-top: 0; margin-bottom: 15px; font-size: 1.6rem;">Aviso</h2>
+            <p id="popup-message"
+                style="color: rgba(255, 255, 255, 0.8); margin-bottom: 25px; font-size: 1rem; line-height: 1.5;"></p>
+            <button id="popup-btn" class="btn-submit-booking" style="margin-top: 0; padding: 12px;">Ok</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const guestContent = document.getElementById("guest-content");
+            const userContent = document.getElementById("user-content");
+            const userNameSpan = document.getElementById("user-name");
+            const btnSair = document.getElementById("btn-sair");
+
+            const bellIcon = document.getElementById("bell-icon");
+            const notificationBadge = document.getElementById("notification-badge");
+            const notificationDropdown = document.getElementById("notification-dropdown");
+            const notificationList = document.getElementById("notification-list");
+
+            // Elementos dos campos de Data e Horário
+            const dataConsultaInput = document.getElementById("data-consulta");
+            const horarioSelect = document.getElementById("horario-select");
+
+            // 1. Controle de Sessão do Usuário na Navbar
+            try {
+                const response = await fetch('/api/usuario-logado');
+                const data = await response.json();
+
+                if (data.logado) {
+                    if (guestContent) guestContent.style.display = "none";
+                    if (userContent) userContent.style.display = "flex";
+                    if (userNameSpan) userNameSpan.innerText = `Olá, ${data.nome}`;
+                } else {
+                    if (guestContent) guestContent.style.display = "block";
+                    if (userContent) userContent.style.display = "none";
+                }
+            } catch (err) {
+                console.error("Erro ao verificar sessão:", err);
+            }
+
+            if (btnSair) {
+                btnSair.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    window.location.href = "/sair";
+                });
+            }
+
+            // Sistema do Sino de Notificações - Ajustado para renderizar o campo 'mensagem'
+            async function carregarRespostasMedicas() {
+                try {
+                    const response = await fetch('/api/notificacoes');
+                    const data = await response.json();
+
+                    if (data.success && data.notificacoes.length > 0) {
+                        notificationBadge.innerText = data.notificacoes.length;
+                        notificationBadge.style.display = "block";
+
+                        // Alterado de n.age_resposta para n.mensagem (coluna real do banco)
+                        notificationList.innerHTML = data.notificacoes.map(n => `
+                            <div style="padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); line-height: 1.4;">
+                                <span style="color: #f0f0f0;">${n.mensagem}</span>
+                            </div>
+                        `).join('');
+                    } else {
+                        notificationBadge.style.display = "none";
+                        notificationList.innerHTML = `<p style="padding: 15px 10px; margin: 0; color: rgba(255,255,255,0.4); text-align: center;">Nenhuma nova resposta.</p>`;
+                    }
+                } catch (err) {
+                    console.error("Erro ao processar respostas no sino:", err);
+                }
+            }
+
+            carregarRespostasMedicas();
+            setInterval(carregarRespostasMedicas, 15000);
+
+            if (bellIcon) {
+                bellIcon.addEventListener("click", async (e) => {
+                    e.stopPropagation();
+                    const visivel = notificationDropdown.style.display === "block";
+                    notificationDropdown.style.display = visivel ? "none" : "block";
+
+                    if (!visivel && notificationBadge.style.display !== "none") {
+                        try {
+                            await fetch('/api/notificacoes/ler', { method: 'POST' });
+                            notificationBadge.style.display = "none";
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    }
+                });
+            }
+
+            document.addEventListener("click", () => {
+                if (notificationDropdown) notificationDropdown.style.display = "none";
+            });
+
+            // 3. Máscaras automáticas dos inputs (CPF e Telefone)
+            const cpfInput = document.getElementById('cpf-input');
+            const telefoneInput = document.getElementById('telefone-input');
+
+            if (cpfInput) {
+                cpfInput.addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\D/g, "");
+                    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+                    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+                    value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+                    e.target.value = value;
+                });
+            }
+
+            if (telefoneInput) {
+                telefoneInput.addEventListener('input', (e) => {
+                    let value = e.target.value.replace(/\D/g, "");
+                    value = value.replace(/^(\d{2})(\d)/g, "($1) $2");
+                    value = value.replace(/(\d{5})(\d)/, "$1-$2");
+                    e.target.value = value;
+                });
+            }
+
+            // --- ESCUTADOR DINÂMICO PARA BUSCA DE HORÁRIOS DISPONÍVEIS ---
+            if (dataConsultaInput && horarioSelect) {
+                dataConsultaInput.addEventListener("change", async () => {
+                    const dataSelecionada = dataConsultaInput.value;
+                    if (!dataSelecionada) return;
+
+                    // Exibe mensagem temporária de carregamento
+                    horarioSelect.innerHTML = '<option value="">Carregando horários disponíveis...</option>';
+
+                    try {
+                        // Faz a requisição enviando a data selecionada como Query Parameter
+                        const response = await fetch(`/api/horarios-disponiveis?data=${dataSelecionada}`);
+                        const result = await response.json();
+
+                        if (result.success) {
+                            if (result.horarios.length === 0) {
+                                horarioSelect.innerHTML = '<option value="">Nenhum horário livre para este dia</option>';
+                            } else {
+                                // Preenche as options limpando os segundos para melhor visualização (ex: 08:00:00 -> 08:00)
+                                horarioSelect.innerHTML = '<option value="">Escolha o horário em ponto</option>' +
+                                    result.horarios.map(horario => {
+                                        const horaFormatada = horario.substring(0, 5);
+                                        return `<option value="${horario}">${horaFormatada}</option>`;
+                                    }).join('');
+                            }
+                        } else {
+                            horarioSelect.innerHTML = '<option value="">Erro ao buscar horários no servidor</option>';
+                        }
+                    } catch (err) {
+                        console.error("Erro ao carregar horários livres:", err);
+                        horarioSelect.innerHTML = '<option value="">Erro de conexão.</option>';
+                    }
+                });
+            }
+
+            // 4. Envio controlado do formulário com ativação do Pop-up integrado
+            const formAgen = document.getElementById('form-agendamento');
+            const popup = document.getElementById('custom-popup');
+            const popupTitle = document.getElementById('popup-title');
+            const popupMessage = document.getElementById('popup-message');
+            const popupBtn = document.getElementById('popup-btn');
+
+            if (formAgen) {
+                formAgen.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new URLSearchParams(new FormData(formAgen));
+
+                    try {
+                        const response = await fetch('/agendar', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: formData.toString()
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok && result.success) {
+                            popupTitle.innerText = "Sucesso!";
+                            popupTitle.style.color = "#8eff9b";
+                            popupMessage.innerText = result.message;
+                            popup.style.display = "flex";
+                            popupBtn.onclick = () => {
+                                popup.style.display = "none";
+                                formAgen.reset();
+                                // Limpa o select de horários após o reset
+                                horarioSelect.innerHTML = '<option value="">Escolha uma data primeiro</option>';
+                            };
+                        } else {
+                            popupTitle.innerText = "Não foi possível agendar";
+                            popupTitle.style.color = "#ff4c4c";
+                            popupMessage.innerText = result.message || "Por favor, verifique se fez o login.";
+                            popup.style.display = "flex";
+                            popupBtn.onclick = () => { popup.style.display = "none"; };
+                        }
+                    } catch (err) {
+                        popupTitle.innerText = "Falha Crítica";
+                        popupTitle.style.color = "#ff4c4c";
+                        popupMessage.innerText = "O servidor não respondeu ao pedido de agendamento.";
+                        popup.style.display = "flex";
+                        popupBtn.onclick = () => { popup.style.display = "none"; };
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Clínica | Home</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="/" class="btn-nav active">Início</a>
+            <a href="agendamentos" class="btn-nav">Agendamentos</a>
+            <a href="sobre" class="btn-nav">Sobre nós</a>
+            <a href="servicos" class="btn-nav">Serviços</a>
+        </div>
+        <% if (usuario) { %>
+            <div class="nav-group" style="display: flex; align-items: center; gap: 20px;">
+                <div class="notification-container"
+                    style="position: relative; cursor: pointer; display: flex; align-items: center;">
+                    <span id="bell-icon" style="font-size: 1.4rem; color: white; transition: 0.3s;">🔔</span>
+                    <span id="notification-badge"
+                        style="display: none; position: absolute; top: -5px; right: -8px; background-color: #ff4c4c; color: white; font-size: 0.75rem; font-weight: bold; border-radius: 50%; padding: 2px 6px; min-width: 10px; text-align: center; box-shadow: 0 2px 8px rgba(255, 76, 76, 0.4);">0</span>
+
+                    <div id="notification-dropdown"
+                        style="display: none; position: absolute; top: 35px; right: 0; width: 280px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); padding: 10px; z-index: 10000; max-height: 300px; overflow-y: auto;">
+                        <p
+                            style="margin: 0; padding: 8px; font-size: 0.9rem; font-weight: bold; color: #90ee90; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            Mensagens dos Médicos</p>
+                        <div id="notification-list" style="color: white; font-size: 0.85rem; text-align: left;">
+
+                            <p style="padding: 15px 10px; margin: 0; color: rgba(255,255,255,0.5); text-align: center;">
+                                <%= usuario.resposta %></p>
+                        </div>
+                    </div>
+                </div>
+        <% } %>
+                    <div id="auth-section">
+                        <% if (usuario) { %>
+                            <span style="color: #90ee90; font-weight: bold;">Seja Bem-Vindo, <%= usuario.nome %></span>
+                            <a href="/sair" class="btn-nav" style="background: rgb(255, 0, 0);">Sair</a>
+                            <% } else { %>
+                                <a href="/login" class="btn-nav">Entrar</a>
+                                <a href="/cadastro" class="btn-nav">Cadastrar-se</a>
+                                <% } %>
+                    </div>
+            </div>
+            </div>
+    </nav>
+
+    <main class="main-content" style="aspect-ratio: '16/9';">
+        <section class="carousel-container">
+            <div class="carousel-slide">
+                <img src="assets/img/otorrionosos.png" class="carousel-img active">
+                <img src="assets/img/pediatra2.png" class="carousel-img">
+                <img src="assets/img/dentista.png" class="carousel-img">
+            </div>
+
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Anterior">&#10094;</button>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Próximo">&#10095;</button>
+
+            <div class="carousel-indicators">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </section>
+
+        <h1 class="main-title-centered">Olá, Como Podemos te ajudar?</h1>
+
+        <section class="actions-section">
+            <div class="glass-panel actions-card">
+                <div class="actions-grid">
+                    <div class="action-item">
+                        <img src="assets/img/agenda.png" alt="Agenda">
+                        <div class="action-text">
+                            <h3>Marque sua consulta</h3>
+                            <p>Selecione o melhor horário</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/user.png" alt="Médico">
+                        <div class="action-text">
+                            <h3>Encontre um Médico</h3>
+                            <p>Solicite um médico ideal pra você</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/locate.png" alt="Localização">
+                        <div class="action-text">
+                            <h3>Visite a clínica</h3>
+                            <p>Cuide da sua saúde</p>
+                        </div>
+                    </div>
+                    <div class="action-item">
+                        <img src="assets/img/banner.png" alt="Plano">
+                        <div class="action-text">
+                            <h3>Resgate um Plano</h3>
+                            <p>Um Plano da sua escolha</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="agendamentos" class="btn-main-action">Agendar já sua consulta</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamentos | Health Clínica</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-leaves">
+
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="index.html" class="btn-nav">Início</a>
+            <a href="agendamentos.html" class="btn-nav active">Agendamentos</a>
+            <a href="sobre.html" class="btn-nav">Sobre nós</a>
+            <a href="servicos.html" class="btn-nav">Serviços</a>
+            <a href="medicos.html" class="btn-nav">Médicos</a>
+        </div>
+        <div class="nav-group">
+            <a href="login.html" class="btn-nav">Entrar</a>
+            <a href="cadastro.html" class="btn-nav">Cadastrar-se</a>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="glass-panel scheduling-container">
+            <div class="scheduling-wrapper">
+                
+                <div class="form-panel">
+                    <h1 class="main-title">Agendamentos</h1>
+                    
+                    <form id="agendamentoForm">
+                        <div class="form-row">
+                            <div class="left-col">
+                                <div class="input-field">
+                                    <label>Email:</label>
+                                    <input type="email" id="email" placeholder="seu@email.com" required>
+                                </div>
+                                <div class="input-field">
+                                    <label>CPF:</label>
+                                    <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                                </div>
+                                <div class="input-field">
+                                    <label>Telefone:</label>
+                                    <input type="text" id="telefone" placeholder="+55 35 99999-9999">
+                                </div>
+                                <div class="input-field special-bg">
+                                    <label>Endereço:</label>
+                                    <div class="flex-between">
+                                        <span><img src="assets/img/googlelocate.png" width="15"> Selecionar Usando Maps</span>
+                                        <span>&gt;</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="right-col">
+                                <div class="input-field special-bg">
+                                    <label>Horários ocupados...</label>
+                                    <div class="flex-between"><span>Selecionar</span><span>&gt;</span></div>
+                                </div>
+                                <div class="input-field">
+                                    <label>Horário e Data Selecionados</label>
+                                    <div class="time-picker-sim">
+                                        <span>12:00AM</span>
+                                        <div class="time-bar"></div>
+                                        <span>12:00PM</span>
+                                    </div>
+                                    <p class="date-text" id="dataTexto">12 de Maio 2026</p>
+                                </div>
+                                <div class="input-field">
+                                    <label>Descrição do Problema:</label>
+                                    <textarea id="problema" placeholder="Descreva brevemente o que sente..." rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn-submit-scheduling">Enviar Formulário</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="side-panel">
+                    <div class="busy-hours-card">
+                        <p class="busy-title">Horários ocupados:</p>
+                        <div class="busy-item">08:00AM - 10:00AM - Robson</div>
+                        <div class="busy-item faded">14:00PM - 15:30PM - Joana</div>
+                    </div>
+
+                    <div class="calendar-card">
+                        <div class="calendar-header">
+                            <select><option>Maio</option></select>
+                            <select><option>2026</option></select>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="day-name">D</div><div class="day-name">S</div><div class="day-name">T</div><div class="day-name">Q</div><div class="day-name">Q</div><div class="day-name">S</div><div class="day-name">S</div>
+                            <div class="day-num">10</div><div class="day-num">11</div><div class="day-num selected">12</div><div class="day-num">13</div><div class="day-num">14</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>

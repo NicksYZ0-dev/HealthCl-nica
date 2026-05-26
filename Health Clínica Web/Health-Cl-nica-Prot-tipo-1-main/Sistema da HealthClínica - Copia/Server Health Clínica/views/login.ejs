@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar | Health Clínica</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="/" class="btn-nav">Início</a>
+            <a href="agendamentos" class="btn-nav">Agendamentos</a>
+            <a href="sobre" class="btn-nav">Sobre nós</a>
+            <a href="servicos" class="btn-nav">Serviços</a>
+        </div>
+
+        <% if (usuario) { %>
+            <div class="nav-group" style="display: flex; align-items: center; gap: 20px;">
+                <div class="notification-container"
+                    style="position: relative; cursor: pointer; display: flex; align-items: center;">
+                    <span id="bell-icon" style="font-size: 1.4rem; color: white; transition: 0.3s;">🔔</span>
+                    <span id="notification-badge"
+                        style="display: none; position: absolute; top: -5px; right: -8px; background-color: #ff4c4c; color: white; font-size: 0.75rem; font-weight: bold; border-radius: 50%; padding: 2px 6px; min-width: 10px; text-align: center; box-shadow: 0 2px 8px rgba(255, 76, 76, 0.4);">0</span>
+
+                    <div id="notification-dropdown"
+                        style="display: none; position: absolute; top: 35px; right: 0; width: 280px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); padding: 10px; z-index: 10000; max-height: 300px; overflow-y: auto;">
+                        <p
+                            style="margin: 0; padding: 8px; font-size: 0.9rem; font-weight: bold; color: #90ee90; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            Mensagens dos Médicos</p>
+                        <div id="notification-list" style="color: white; font-size: 0.85rem; text-align: left;">
+
+                            <p style="padding: 15px 10px; margin: 0; color: rgba(255,255,255,0.5); text-align: center;">
+                                <%= usuario.resposta %></p>
+                        </div>
+                    </div>
+                </div>
+        <% } %>
+                    <div id="auth-section">
+                        <% if (usuario) { %>
+                            <span style="color: #90ee90; font-weight: bold;">Seja Bem-Vindo, <%= usuario.nome %></span>
+                            <a href="/sair" class="btn-nav" style="background: rgb(255, 0, 0);">Sair</a>
+                            <% } else { %>
+                                <a href="/login" class="btn-nav">Entrar</a>
+                                <a href="/cadastro" class="btn-nav">Cadastrar-se</a>
+                                <% } %>
+                    </div>
+            </div>
+            </div>
+    </nav>
+
+    <main class="login-container">
+        <div class="glass-login-card">
+            <h1 class="login-title">Entrar</h1>
+
+            <form id="form-login" class="login-form">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="login-options">
+                    <label><input type="checkbox"> Lembrar de mim</label>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-login-submit">Acessar Conta</button>
+            </form>
+
+            <p class="signup-link">Não tem uma conta? <a href="cadastro">Cadastre-se</a></p>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/fazer-login', { // Rota que criaremos no app.js
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('usuarioNome', data.nome);
+                    window.location.href = '/';
+                } else {
+                    alert(data.error || "Erro ao entrar");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Erro na conexão com o servidor");
+            }
+        });
+    </script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

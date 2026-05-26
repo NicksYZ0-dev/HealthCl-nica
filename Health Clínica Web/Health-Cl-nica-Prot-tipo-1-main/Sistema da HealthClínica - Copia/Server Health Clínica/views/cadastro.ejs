@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar-se | Health Clínica</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Estilos específicos para garantir o visual da imagem */
+        body {
+            background: url('/assets/img/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 80px;
+            /* Espaço para a navbar */
+        }
+
+        .glass-login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            outline: none;
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            background-color: #5cb85c;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login-submit:hover {
+            background-color: #4cae4c;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="/" class="btn-nav">Início</a>
+            <a href="agendamentos" class="btn-nav">Agendamentos</a>
+            <a href="sobre" class="btn-nav">Sobre nós</a>
+            <a href="servicos" class="btn-nav">Serviços</a>
+        </div>
+
+        <% if (usuario) { %>
+            <div class="nav-group" style="display: flex; align-items: center; gap: 20px;">
+                <div class="notification-container"
+                    style="position: relative; cursor: pointer; display: flex; align-items: center;">
+                    <span id="bell-icon" style="font-size: 1.4rem; color: white; transition: 0.3s;">🔔</span>
+                    <span id="notification-badge"
+                        style="display: none; position: absolute; top: -5px; right: -8px; background-color: #ff4c4c; color: white; font-size: 0.75rem; font-weight: bold; border-radius: 50%; padding: 2px 6px; min-width: 10px; text-align: center; box-shadow: 0 2px 8px rgba(255, 76, 76, 0.4);">0</span>
+
+                    <div id="notification-dropdown"
+                        style="display: none; position: absolute; top: 35px; right: 0; width: 280px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); padding: 10px; z-index: 10000; max-height: 300px; overflow-y: auto;">
+                        <p
+                            style="margin: 0; padding: 8px; font-size: 0.9rem; font-weight: bold; color: #90ee90; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            Mensagens dos Médicos</p>
+                        <div id="notification-list" style="color: white; font-size: 0.85rem; text-align: left;">
+
+                            <p style="padding: 15px 10px; margin: 0; color: rgba(255,255,255,0.5); text-align: center;">
+                                <%= usuario.resposta %></p>
+                        </div>
+                    </div>
+                </div>
+        <% } %>
+                    <div id="auth-section">
+                        <% if (usuario) { %>
+                            <span style="color: #90ee90; font-weight: bold;">Seja Bem-Vindo, <%= usuario.nome %></span>
+                            <a href="/sair" class="btn-nav" style="background: rgb(255, 0, 0);">Sair</a>
+                            <% } else { %>
+                                <a href="/login" class="btn-nav">Entrar</a>
+                                <a href="/cadastro" class="btn-nav">Cadastrar-se</a>
+                                <% } %>
+                    </div>
+            </div>
+            </div>
+    </nav>
+
+    <main class="login-container">
+        <div class="glass-login-card" style="width: 90%; max-width: 600px;">
+            <h1 class="login-title">Criar Conta</h1>
+
+            <form action="/cadastrar" method="POST" class="registration-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" name="nome" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <input type="text" id="cpf-input" name="cpf" placeholder="000.000.000-00" maxlength="14"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" name="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Telefone</label>
+                        <input type="text" id="telefone-input" name="telefone" placeholder="(00) 00000-0000"
+                            maxlength="15" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirmar Senha</label>
+                        <input type="password" id="confirmar_senha" placeholder="Repita a senha" required>
+                    </div>
+                </div>
+
+                <div class="terms-option" style="text-align: left; margin-top: 10px;">
+                    <label style="font-size: 0.85rem; cursor: pointer; color: white;">
+                        <input type="checkbox" required> Eu aceito os termos e condições de uso.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login-submit" style="margin-top: 20px;">Finalizar Cadastro</button>
+            </form>
+
+            <p class="signup-link" style="margin-top: 15px; color: white;">
+                Já possui conta? <a href="/login" style="color: #90ee90; text-decoration: none; font-weight: bold;">Faça
+                    login</a>
+            </p>
+        </div>
+        </nav>
+
+        <div id="custom-popup"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+            <div class="glass-login-card" style="width: 90%; max-width: 400px; padding: 30px; border-radius: 20px;">
+                <h2 id="popup-title" style="margin-bottom: 15px; font-size: 1.6rem;">Aviso</h2>
+                <p id="popup-message"
+                    style="color: rgba(255, 255, 255, 0.9); margin-bottom: 25px; font-size: 1rem; line-height: 1.5;">
+                </p>
+                <button id="popup-btn" class="btn-login-submit" style="padding: 12px;">Ok</button>
+            </div>
+        </div>
+
+        <script>
+            // --- CÓDIGO DAS MÁSCARAS AUTOMÁTICAS ---
+            const cpfInput = document.getElementById('cpf-input');
+            const telefoneInput = document.getElementById('telefone-input');
+
+            cpfInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, "");
+                value = value.replace(/(\d{3})(\d)/, "$1.$2");
+                value = value.replace(/(\d{3})(\d)/, "$1.$2");
+                value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+                e.target.value = value;
+            });
+
+            telefoneInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, "");
+                value = value.replace(/^(\d{2})(\d)/g, "($1) $2");
+                value = value.replace(/(\d{5})(\d)/, "$1-$2");
+                e.target.value = value;
+            });
+
+            // --- INTEGRAÇÃO ASSÍNCRONA ---
+            const cadastroForm = document.querySelector('.registration-form');
+            const popup = document.getElementById('custom-popup');
+            const popupTitle = document.getElementById('popup-title');
+            const popupMessage = document.getElementById('popup-message');
+            const popupBtn = document.getElementById('popup-btn');
+
+            if (cadastroForm) {
+                cadastroForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const senha = document.getElementById('senha').value;
+                    const confirmarSenha = document.getElementById('confirmar_senha').value;
+
+                    if (senha !== confirmarSenha) {
+                        popupTitle.innerText = "Erro de Validação";
+                        popupTitle.style.color = "#ff4c4c";
+                        popupMessage.innerText = "As senhas introduzidas não coincidem. Por favor, tente novamente.";
+                        popup.style.display = "flex";
+
+                        popupBtn.onclick = () => {
+                            popup.style.display = "none";
+                        };
+                        return;
+                    }
+
+                    const formData = new URLSearchParams(new FormData(cadastroForm));
+
+                    try {
+                        const response = await fetch('/cadastrar', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: formData.toString()
+                        });
+                        const result = await response.json();
+
+                        if (result.success) {
+                            popupTitle.innerText = "Sucesso!";
+                            popupTitle.style.color = "#90ee90";
+                            popupMessage.innerText = result.message;
+                            popup.style.display = "flex";
+
+                            popupBtn.onclick = () => {
+                                window.location.href = '/login';
+                            };
+                        } else {
+                            popupTitle.innerText = "Erro no Registo";
+                            popupTitle.style.color = "#ff4c4c";
+                            popupMessage.innerText = result.message;
+                            popup.style.display = "flex";
+
+                            popupBtn.onclick = () => {
+                                popup.style.display = "none";
+                            };
+                        }
+
+                    } catch (error) {
+                        popupTitle.innerText = "Falha Crítica";
+                        popupTitle.style.color = "#ff4c4c";
+                        popupMessage.innerText = "Não foi possível estabelecer ligação com o servidor.";
+                        popup.style.display = "flex";
+                        popupBtn.onclick = () => {
+                            popup.style.display = "none";
+                        };
+                    }
+                });
+            }
+        </script>
+</body>
+
+</html>

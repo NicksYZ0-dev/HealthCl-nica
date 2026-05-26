@@ -1,0 +1,993 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px; /* Base para o uso de rem */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    background: url('../img/background.jpg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Mantém tudo na mesma tela sem rolar */
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 60px;
+    align-items: center;
+}
+
+.nav-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-nav {
+    background: rgba(155, 211, 159, 0.7);
+    color: #1a3a1d;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.btn-nav:hover, .btn-nav.active {
+    background: #9bd39f;
+}
+
+/* CONTEÚDO CENTRAL */
+.hero-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.hero-title {
+    color: white;
+    font-size: 4.2rem;
+    font-weight: 800;
+    margin-bottom: 45px;
+    text-align: center;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* PAINEL DE VIDRO (GLASSMORPHISM) */
+.glass-panel {
+    background: rgba(0, 0, 0, 0.3); /* Escurecimento sutil */
+    backdrop-filter: blur(35px); /* O efeito de desfoque da imagem */
+    -webkit-backdrop-filter: blur(35px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 80px; /* Bordas bem arredondadas como no anexo */
+    padding: 70px 100px;
+    width: 85%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* GRID DE OPÇÕES */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 60px 120px; /* Espaço entre os itens */
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: white;
+}
+
+.option-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.option-text h3 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.option-text p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* BOTÃO DE AGENDAMENTO (Canto inferior direito) */
+.cta-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 50px;
+}
+
+.btn-cta {
+    background: #9bd39f;
+    color: #1a3a1d;
+    padding: 22px 55px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.6rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.btn-cta:hover {
+    transform: scale(1.05);
+}
+/* CONTAINER DE AGENDAMENTO */
+.scheduling-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* PAINEL DE FORMULÁRIO (ESQUERDA) */
+.form-panel {
+    background: #ffffff;
+    border-radius: 40px;
+    padding: 35px;
+    flex: 2;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-field {
+    background: #e6e6e6;
+    border-radius: 15px;
+    padding: 12px 18px;
+    margin-bottom: 15px;
+}
+
+.input-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 3px;
+}
+
+.input-field input, .input-field select, .input-field textarea {
+    background: transparent;
+    border: none;
+    width: 100%;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+}
+
+/* COMPONENTES DA DIREITA */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+/* HORÁRIOS OCUPADOS */
+.busy-hours-card {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+}
+
+.busy-item {
+    border: 2px solid #eee;
+    border-radius: 15px;
+    padding: 15px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* CALENDÁRIO */
+.calendar-card {
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.day-name { font-weight: 700; color: #999; }
+.day-num { padding: 8px; cursor: pointer; border-radius: 8px; }
+.day-num.selected { background: #333; color: white; }
+.day-num.range { background: #eee; }
+
+/* BOTÃO ENVIAR */
+.btn-submit-scheduling {
+    background: #9bd39f;
+    border: none;
+    border-radius: 25px;
+    padding: 15px;
+    width: 100%;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.footer-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+
+.contact-section {
+    padding: 80px 10%;
+    color: white;
+}
+
+.main-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+    font-size: 1.3rem;
+}
+
+.contact-item img {
+    width: 45px; /* Ícones brancos maiores conforme imagem */
+}
+
+/* Card de Redes Sociais */
+.social-card {
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 40px;
+    width: 350px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.social-icons-row {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.social-icons-row img {
+    width: 40px;
+    cursor: pointer;
+}
+
+.social-label {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Mapa com bordas arredondadas */
+.map-container {
+    width: 550px;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.map-image {
+    width: 100%;
+    display: block;
+}
+
+/* WhatsApp Flutuante */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background-color: #25d366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    cursor: pointer;
+}
+
+.whatsapp-float img {
+    width: 40px;
+}
+
+.footer-simple {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    color: white;
+}
+/* GRID DE SERVIÇOS */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 30px;
+    width: 100%;
+}
+
+/* Remove sublinhado padrão dos links nos cards */
+.service-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fdfdfd;
+    border-radius: 40px;
+    padding: 40px 20px;
+    transition: transform 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+}
+
+/* Efeito visual ao passar o mouse (Feedback de clique) */
+.service-card:hover {
+    transform: scale(1.05);
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* --- RESPONSIVIDADE --- */
+
+/* Configuração para PC (3 colunas como na sua imagem) */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Configuração para CELULAR (Telas menores que 768px) */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* Muda para 1 coluna apenas */
+        gap: 20px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem; /* Diminui o título no celular */
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .glass-panel {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+/* Estilização da barra de scroll para manter o visual limpo */
+.services-panel::-webkit-scrollbar {
+    width: 8px;
+}
+.services-panel::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+.doctors-scroll-panel {
+    max-height: 520px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 45px;
+    padding: 30px 50px; /* Mais espaço nas laterais conforme a foto */
+}
+
+.doctor-item {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Espaço entre a foto e o texto */
+    padding: 30px 0;
+    border-bottom: 2px solid #f8f8f8;
+}
+
+.doctor-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.doctor-info h2 {
+    font-size: 2.4rem; /* Nome com grande destaque */
+    font-weight: 800;
+    color: #111;
+    line-height: 1;
+}
+
+.doctor-info p {
+    font-size: 1.15rem;
+    color: #666;
+    margin: 8px 0;
+}
+
+.stars-container {
+    color: #4CAF50;
+    font-size: 1.3rem;
+}
+
+/* Container centralizador */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+/* Card de Vidro */
+.glass-login-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    padding: 60px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+/* Estilo dos inputs */
+.input-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Opções e links */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.forgot-password, .signup-link a {
+    color: #98fb98; /* Verde claro para destacar no fundo escuro */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.forgot-password:hover, .signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Botão de submissão */
+.btn-login-submit {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-login-submit:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.signup-link {
+    margin-top: 25px;
+    font-size: 0.95rem;
+}
+
+/* Organização em Grid para o Cadastro */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 15px 25px; /* Espaço entre campos */
+    text-align: left;
+}
+
+.registration-form .input-group {
+    margin-bottom: 15px;
+}
+
+.terms-option {
+    text-align: left;
+    margin-top: 10px;
+    color: white;
+}
+
+/* Responsividade para telas pequenas (celulares) */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr; /* Volta para uma coluna no celular */
+    }
+    
+    .glass-login-card {
+        padding: 30px;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Ajuste da Navbar */
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .nav-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .btn-nav {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* 2. Ajuste de Títulos */
+    .hero-title, .main-title {
+        font-size: 2.2rem !important; /* Reduz títulos gigantes no celular */
+        text-align: center;
+    }
+
+    /* 3. Painéis de Vidro (Glass Panels) */
+    .glass-panel, .glass-login-card {
+        width: 95% !important;
+        padding: 20px !important;
+        margin: 10px auto;
+    }
+
+    /* 4. Grid de Serviços (Fica 1 coluna no celular) */
+    .services-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+
+    .doctor-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Divide em duas colunas iguais */
+        gap: 20px 40px; /* Espaço entre as linhas e colunas */
+        padding: 10px;
+    }
+
+    .doctor-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.3s;
+        border-radius: 20px;
+    }
+
+    .doctor-item:hover {
+        background: #f9f9f9;
+    }
+
+    .doctor-info h2 {
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+    }
+
+    @media (max-width: 900px) {
+        .doctor-list {
+            grid-template-columns: 1fr; /* Volta para uma coluna em telas menores */
+        }
+        
+        .doctor-item {
+            flex-direction: row; /* Mantém foto ao lado do texto */
+            padding: 15px 5px;
+        }
+    }
+    
+    @media (max-width: 600px) {
+        .doctor-item {
+            flex-direction: column; /* Foto em cima no celular bem pequeno */
+            text-align: center;
+        }
+    }
+
+    /* 6. Tela Sobre Nós (Contato) */
+    .contact-grid {
+        grid-template-columns: 1fr !important; /* Mapa vai para baixo das infos */
+    }
+
+    .social-card {
+        width: 100% !important;
+    }
+
+    /* 7. Tela de Cadastro (2 colunas viram 1) */
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* 8. Agendamentos */
+    .agendamento-content {
+        flex-direction: column;
+    }
+}
+
+/* Reset e Rolagem */
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto; /* Libera a rolagem vertical */
+}
+
+.bg-leaves {
+    background: url('../img/background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o conteúdo horizontalmente */
+}
+
+/* Container Principal */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Carrossel Estilo Imagem 2 */
+.carousel-container {
+    position: relative;
+    width: 85%;
+    max-width: 1000px;
+    height: 450px;
+    margin-top: 40px;
+    border-radius: 50px;
+    overflow: hidden; /* Importante para o movimento */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.carousel-img {
+    position: absolute; /* Empilha todas as imagens uma sobre a outra */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantém a proporção sem esticar */
+    
+    /* ANIMAÇÃO: Começa invisível e levemente deslocada */
+    opacity: 0;
+    transform: scale(1.02); /* Leve zoom-out para o fade-in */
+    
+    /* Define a transição suave de 0.8 segundos para todas as propriedades */
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    
+    z-index: 1; /* Fica por baixo da imagem ativa */
+}
+
+.carousel-img.active {
+    opacity: 1; /* Aparece */
+    transform: scale(1); /* Volta ao tamanho normal */
+    z-index: 2; /* Fica no topo da pilha */
+}
+
+.carousel-btn {
+    z-index: 10; /* Sempre no topo */
+    /* Outros estilos das setas permanecem iguais... */
+}
+
+/* Título Centralizado */
+.main-title-centered {
+    color: white;
+    font-size: 3.5rem;
+    margin: 60px 0;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Card de Agendamento */
+.actions-card {
+    background: rgba(0, 0, 0, 0.3); /* Vidro escuro conforme o modelo */
+    backdrop-filter: blur(20px);
+    border-radius: 60px;
+    padding: 50px 70px;
+    width: 90%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 80px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.action-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Botão Verde */
+.btn-main-action {
+    background-color: #98fb98;
+    color: #1a3a1d;
+    padding: 18px 50px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    align-self: flex-end; /* Alinha à direita no final do card */
+    transition: transform 0.2s;
+}
+
+.btn-main-action:hover {
+    transform: scale(1.05);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3); /* Fundo escuro sutil */
+    color: white;
+    border: none;
+    font-size: 2rem;
+    padding: 15px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+}
+
+/* Layout Base (Desktop) */
+.scheduling-container {
+    width: 95%;
+    max-width: 1300px;
+    padding: 40px;
+    margin: 0 auto;
+}
+
+.scheduling-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.form-panel { flex: 2; }
+.side-panel { flex: 1; }
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.left-col, .right-col {
+    flex: 1;
+}
+
+/* --- ESTILOS AUXILIARES (Para manter o HTML limpo) --- */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.special-bg { background: #c5c8e2 !important; }
+.main-title { text-align: center; font-size: 42px; margin-bottom: 30px; }
+.time-picker-sim { display: flex; align-items: center; justify-content: space-between; background: #bbb; border-radius: 10px; padding: 5px 10px; margin-top: 5px; font-size: 11px; }
+.time-bar { flex: 1; height: 10px; background: #888; margin: 0 10px; border-radius: 5px; }
+.date-text { font-size: 10px; text-align: center; margin-top: 5px; }
+.busy-title { text-align: center; font-weight: 700; font-size: 14px; }
+.faded { opacity: 0.5; }
+
+/* --- RESPONSIVIDADE (Padrão igual aos Serviços) --- */
+@media (max-width: 992px) {
+    .scheduling-wrapper {
+        flex-direction: column; /* Empilha Form e Calendário */
+        align-items: center;
+    }
+
+    .form-row {
+        flex-direction: column; /* Empilha Coluna Esquerda e Direita do Form */
+    }
+
+    .form-panel, .side-panel, .left-col, .right-col {
+        width: 100%;
+    }
+
+    .main-title {
+        font-size: 32px;
+    }
+
+    .scheduling-container {
+        padding: 20px;
+        width: 98%;
+    }
+}
+
+/* Container principal das notificações (o dropdown ou painel) */
+.notificacoes-container {
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eaeaea;
+    padding: 12px;
+}
+
+/* Título do topo da aba */
+.notificacoes-header {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+/* Cada card de mensagem individual */
+.notificacao-item {
+    background-color: #f9fbfd; /* Um azul/cinza bem sutil */
+    border-left: 4px solid #007bff; /* Barrinha azul estilosa na esquerda */
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.notificacao-item:hover {
+    background-color: #f1f5f9;
+    transform: translateY(-1px);
+}
+
+/* O texto da mensagem */
+.notificacao-texto {
+    font-size: 13px;
+    color: #4a5568;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Estado vazio */
+.notificacao-vazia {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 13px;
+    padding: 20px 0;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar-se | Health Clínica</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<body>
+    <nav class="navbar">
+        <div class="nav-group">
+            <a href="index.html" class="btn-nav">Início</a>
+            <a href="agendamentos.html" class="btn-nav">Agendamentos</a>
+            <a href="sobre.html" class="btn-nav">Sobre nós</a>
+            <a href="servicos.html" class="btn-nav">Serviços</a>
+            <a href="medicos.html" class="btn-nav">Médicos</a>
+        </div>
+        <div class="nav-group">
+            <a href="login.html" class="btn-nav">Entrar</a>
+            <a href="cadastro.html" class="btn-nav active">Cadastrar-se</a>
+        </div>
+    </nav>
+
+    <main class="login-container">
+        <div class="glass-login-card" style="max-width: 600px;"> <!-- Card um pouco mais largo -->
+            <h1 class="login-title">Criar Conta</h1>
+            
+            <form action="#" class="registration-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <input type="text" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <input type="text" placeholder="000.000.000-00" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Telefone</label>
+                        <input type="tel" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <input type="password" placeholder="Crie uma senha" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirmar Senha</label>
+                        <input type="password" placeholder="Repita a senha" required>
+                    </div>
+                </div>
+
+                <div class="terms-option">
+                    <label style="font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" required> Eu aceito os termos e condições de uso.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login-submit" style="margin-top: 20px;">Finalizar Cadastro</button>
+            </form>
+
+            <p class="signup-link">Já possui conta? <a href="login.html">Faça login</a></p>
+        </div>
+    </main>
+
+    <footer class="footer-simple">
+        <p>&copy; 2026. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
